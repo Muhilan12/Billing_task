@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Invoice - {{ purchase.id }}</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f8f9fa;
+      padding: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .invoice-container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+    
+    .invoice-header {
+      background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+    
+    .invoice-title {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    
+    .invoice-subtitle {
+      opacity: 0.9;
+      font-size: 16px;
+    }
+    
+    .invoice-body {
+      padding: 30px;
+    }
+    
+    .customer-info {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      border-left: 4px solid #3498db;
+    }
+    
+    .customer-label {
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 5px;
+    }
+    
+    .customer-email {
+      font-size: 18px;
+      color: #3498db;
+    }
+    
+    .section-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 25px 0 15px 0;
+      color: #2c3e50;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e9ecef;
+    }
+    
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 15px 0 25px 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    thead {
+      background: #2c3e50;
+      color: white;
+    }
+    
+    th {
+      padding: 14px 12px;
+      text-align: left;
+      font-weight: 600;
+    }
+    
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #e9ecef;
+    }
+    
+    tbody tr:nth-child(even) {
+      background: #f8f9fa;
+    }
+    
+    tbody tr:hover {
+      background: #e9ecef;
+    }
+    
+    .right {
+      text-align: right;
+    }
+    
+    .summary-card {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 20px;
+      width: 100%;
+      max-width: 400px;
+      float: right;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #dee2e6;
+    }
+    
+    .summary-total {
+      font-weight: 700;
+      font-size: 18px;
+      border-top: 2px solid #3498db;
+      padding-top: 15px;
+      margin-top: 10px;
+      color: #2c3e50;
+    }
+    
+    .denomination-section {
+      clear: both;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #e9ecef;
+    }
+    
+    .denom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 12px;
+      margin: 15px 0;
+    }
+    
+    .denom-item {
+      background: white;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    
+    .denom-value {
+      font-weight: 700;
+      color: #2c3e50;
+      font-size: 16px;
+    }
+    
+    .denom-count {
+      font-size: 18px;
+      color: #27ae60;
+      margin-top: 5px;
+    }
+    
+    .alert {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      border-radius: 6px;
+      padding: 12px 15px;
+      margin: 15px 0;
+      color: #856404;
+    }
+    
+    .navigation {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #e9ecef;
+    }
+    
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+    
+    .btn-primary {
+      background: #3498db;
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: #2980b9;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+    }
+    
+    .btn-secondary {
+      background: #95a5a6;
+      color: white;
+    }
+    
+    .btn-secondary:hover {
+      background: #7f8c8d;
+    }
+    
+    .invoice-id {
+      text-align: center;
+      margin-top: 10px;
+      color: #6c757d;
+      font-size: 14px;
+    }
+    
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      
+      .invoice-container {
+        box-shadow: none;
+        border-radius: 0;
+      }
+      
+      .navigation {
+        display: none;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .summary-card {
+        float: none;
+        max-width: 100%;
+      }
+      
+      table {
+        font-size: 14px;
+      }
+      
+      th, td {
+        padding: 8px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="invoice-container">
+    <div class="invoice-header">
+      <h1 class="invoice-title">INVOICE</h1>
+      <div class="invoice-subtitle">Thank you for your purchase</div>
+    </div>
+    
+    <div class="invoice-body">
+      <div class="customer-info">
+        <div class="customer-label">Customer Email</div>
+        <div class="customer-email">{{ purchase.customer.email }}</div>
+      </div>
+      
+      <h2 class="section-title">Purchase Details</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Product ID</th>
+            <th class="right">Unit Price</th>
+            <th class="right">Quantity</th>
+            <th class="right">Subtotal</th>
+            <th class="right">Tax %</th>
+            <th class="right">Tax Payable</th>
+            <th class="right">Total Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for it in items %}
+          <tr>
+            <td>{{ it.product.product_id }}</td>
+            <td class="right">{{ it.unit_price|floatformat:2 }}</td>
+            <td class="right">{{ it.quantity }}</td>
+            <td class="right">{{ it.subtotal_without_tax|floatformat:2 }}</td>
+            <td class="right">{{ it.tax_percentage|floatformat:2 }}</td>
+            <td class="right">{{ it.tax_amount|floatformat:2 }}</td>
+            <td class="right">{{ it.total_price|floatformat:2 }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      
+      <div class="summary-card">
+        <div class="summary-row">
+          <span>Total (without tax):</span>
+          <span><strong>{{ purchase.total_price_without_tax|floatformat:2 }}</strong></span>
+        </div>
+        <div class="summary-row">
+          <span>Total Tax:</span>
+          <span><strong>{{ purchase.total_tax|floatformat:2 }}</strong></span>
+        </div>
+        <div class="summary-row">
+          <span>Net Price:</span>
+          <span><strong>{{ purchase.net_price|floatformat:2 }}</strong></span>
+        </div>
+        <div class="summary-row ">
+          <span>Balance Payable:</span>
+          <span><strong>{{ purchase.balance_amount|floatformat:2 }}</strong></span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Rounded Price:</span>
+          <span><strong>{{ purchase.rounded_net_price|floatformat:2 }}</strong></span>
+        </div>
+        
+      </div>
+      
+      <div class="denomination-section">
+       
+      </div>
+      
+      <div class="invoice-id">
+        Invoice ID: {{ purchase.id }} | Generated on: {% now "F j, Y, g:i a" %}
+      </div>
+    </div>
+  </div>
+  
+  <div class="navigation">
+    <a href="{% url 'billing_page' %}" class="btn btn-primary">Back to Billing</a>
+    <a href="{% url 'purchase_history' %}" class="btn btn-secondary">Purchase History</a>
+    <button onclick="window.print()" class="btn btn-secondary">Print Invoice</button>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const rows = document.querySelectorAll('tbody tr');
+      rows.forEach((row, index) => {
+        row.style.opacity = '0';
+        row.style.transform = 'translateY(10px)';
+        
+        setTimeout(() => {
+          row.style.transition = 'opacity 0.3s, transform 0.3s';
+          row.style.opacity = '1';
+          row.style.transform = 'translateY(0)';
+        }, 100 * index);
+      });
+    });
+  </script>
+</body>
+</html>

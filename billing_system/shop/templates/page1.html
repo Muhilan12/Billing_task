@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title> Billing</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      color: #333;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 20px;
+      max-width: 65%;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+    
+    .container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+      color: white;
+      padding: 25px 30px;
+      text-align: center;
+    }
+    
+    h1 {
+      font-weight: 500;
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+    
+    .subtitle {
+      opacity: 0.9;
+      font-size: 14px;
+    }
+    
+    .content {
+      padding: 30px;
+    }
+    
+    .section {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 25px;
+      border-left: 4px solid #3498db;
+    }
+    
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #2c3e50;
+      display: flex;
+      align-items: center;
+    }
+    
+    .section-title i {
+      margin-right: 10px;
+      color: #3498db;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #495057;
+    }
+    
+    input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+    
+    input:focus {
+      border-color: #3498db;
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+      outline: none;
+    }
+    
+    .product-row {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+      align-items: center;
+    }
+    
+    .product-row input {
+      flex: 1;
+    }
+    
+    .denom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 15px;
+    }
+    
+    .denom-item {
+      display: flex;
+      align-items: center;
+      background: white;
+      padding: 12px 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    
+    .denom-label {
+      min-width: 60px;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+    
+    .denom-input {
+      width: 80px;
+      text-align: center;
+    }
+    
+    .summary {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .total {
+      font-weight: 700;
+      font-size: 20px;
+      border-top: 2px solid #3498db;
+      padding-top: 15px;
+      margin-top: 10px;
+      color: #2c3e50;
+    }
+    
+    .btn {
+      padding: 14px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: white;
+      width: 100%;
+      box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
+    }
+    
+    .btn-secondary {
+      background: #95a5a6;
+      color: white;
+      width: 100%;
+      margin-top: 15px;
+    }
+    
+    .btn-secondary:hover {
+      background: #7f8c8d;
+    }
+    
+    .btn-remove {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+    
+    .btn-remove:hover {
+      background: #c0392b;
+      transform: scale(1.05);
+    }
+    
+    .btn-add {
+      background: #27ae60;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+    }
+    
+    .btn-add:hover {
+      background: #219653;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+    }
+    
+    .icon {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      text-align: center;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 20px;
+      color: #7f8c8d;
+      font-size: 14px;
+      border-top: 1px solid #eee;
+      margin-top: 20px;
+    }
+    
+    @media (max-width: 600px) {
+      .denom-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      
+      .product-row {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .product-row input {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Billing</h1>
+      <div class="subtitle">Quick Shop billing System </div>
+    </div>
+    
+    <div class="content">
+      <form method="post" id="billingForm">
+        {% csrf_token %}
+        
+        <!-- Customer Info -->
+        <div class="section">
+          <div class="section-title">
+            <span class="icon"></span>
+            Customer Information
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            {{ form.customer_email }}
+          </div>
+        </div>
+        
+        <!-- Products -->
+        <div class="section">
+          <div class="section-title">
+            <span class="icon"></span>
+            Products
+          </div>
+          <div id="productsContainer">
+            <div class="product-row">
+              <input type="text" name="product_id[]" placeholder="Product ID" required>
+              <input type="number" name="quantity[]" placeholder="Quantity" min="1" required>
+              <button type="button" class="btn-remove" onclick="removeRow(this)">×</button>
+            </div>
+          </div>
+          <button type="button" class="btn-add" onclick="addProductRow()">
+            <span>+</span> Add Product
+          </button>
+        </div>
+        
+        <!-- Payment -->
+        <div class="section">
+          <div class="section-title">
+            <span class="icon"></span>
+            Payment Details
+          </div>
+          <p style="margin-bottom: 20px; color: #666; font-size: 15px;">Enter cash denominations:</p>
+          
+          <div class="denom-grid">
+            <div class="denom-item">
+              <span class="denom-label">₹500</span>
+              <input type="number" class="denom-input" name="denom_500" value="0" min="0" oninput="updatePaidAmount()">
+            </div>
+            <div class="denom-item">
+              <span class="denom-label">₹200</span>
+              <input type="number" class="denom-input" name="denom_200" value="0" min="0" oninput="updatePaidAmount()">
+            </div>
+            <div class="denom-item">
+              <span class="denom-label">₹100</span>
+              <input type="number" class="denom-input" name="denom_100" value="0" min="0" oninput="updatePaidAmount()">
+            </div>
+            <div class="denom-item">
+              <span class="denom-label">₹50</span>
+              <input type="number" class="denom-input" name="denom_50" value="0" min="0" oninput="updatePaidAmount()">
+            </div>
+            <div class="denom-item">
+              <span class="denom-label">₹10</span>
+              <input type="number" class="denom-input" name="denom_10" value="0" min="0" oninput="updatePaidAmount()">
+            </div>
+            <div class="denom-item">
+              <span class="denom-label">₹5</span>
+              <input type="number" class="denom-input" name="denom_5" value="0" min="0" oninput="updatePaidAmount()">
+            </div>
+            <div class="denom-item">
+              <span class="denom-label">₹2</span>
+              <input type="number" class="denom-input" name="denom_2" value="0" min="0" oninput="updatePaidAmount()">
+            </div>
+            <div class="denom-item">
+              <span class="denom-label">₹1</span>
+              <input type="number" class="denom-input" name="denom_1" value="0" min="0" oninput="updatePaidAmount()">
+            </div>
+          </div>
+          
+          <div class="summary">
+            <div class="summary-row total">
+              <span>Total Paid:</span>
+              <span id="paidAmountDisplay">₹0</span>
+            </div>
+          </div>
+          <input type="hidden" name="paid_amount" id="paidAmount" value="0">
+        </div>
+        
+        <!-- Actions -->
+        <button type="submit" class="btn btn-primary">
+          <span class="icon">📋</span>
+          Generate Bill
+        </button>
+        <a href="{% url 'purchase_history' %}" class="btn btn-secondary">
+          <span class="icon">📋</span>
+          View History
+        </a>
+      </form>
+      
+      <div class="footer">
+         Billing System &copy; Muhilan
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function addProductRow() {
+      const container = document.getElementById('productsContainer');
+      const div = document.createElement('div');
+      div.className = 'product-row';
+      div.innerHTML = `
+        <input type="text" name="product_id[]" placeholder="Product ID" required>
+        <input type="number" name="quantity[]" placeholder="Quantity" min="1" required>
+        <button type="button" class="btn-remove" onclick="removeRow(this)">×</button>
+      `;
+      container.appendChild(div);
+    }
+
+    function removeRow(btn) {
+      if (document.querySelectorAll('.product-row').length > 1) {
+        btn.closest('.product-row').remove();
+      } else {
+        alert("You need at least one product row.");
+      }
+    }
+
+    function updatePaidAmount() {
+      const denominations = [500, 200, 100, 50, 10, 5, 2, 1];
+      let total = 0;
+      denominations.forEach(value => {
+        const input = document.querySelector(`[name="denom_${value}"]`);
+        const count = parseInt(input.value || 0);
+        total += value * count;
+      });
+      
+      document.getElementById('paidAmount').value = total;
+      document.getElementById('paidAmountDisplay').textContent = `₹${total.toLocaleString()}`;
+    }
+    
+    // Initialize display
+    document.addEventListener('DOMContentLoaded', updatePaidAmount);
+  </script>
+</body>
+</html>

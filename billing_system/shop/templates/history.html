@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Purchase History</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 20px;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 30px 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    
+    h1 {
+      font-size: 32px;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+    
+    .subtitle {
+      color: #6c757d;
+      font-size: 16px;
+    }
+    
+    .search-section {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    
+    .search-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #2c3e50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    
+    .form-group {
+      flex: 1;
+      min-width: 300px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #495057;
+    }
+    
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+    
+    input:focus {
+      border-color: #3498db;
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+      outline: none;
+    }
+    
+    .btn {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: white;
+      align-self: flex-end;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
+    }
+    
+    .results-section {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    
+    .customer-info {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      border-left: 4px solid #3498db;
+    }
+    
+    .customer-label {
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 5px;
+    }
+    
+    .customer-email {
+      font-size: 18px;
+      color: #3498db;
+    }
+    
+    .purchase-count {
+      color: #6c757d;
+      margin-bottom: 20px;
+    }
+    
+    .purchases-list {
+      display: grid;
+      gap: 15px;
+    }
+    
+    .purchase-card {
+      background: white;
+      border: 1px solid #e9ecef;
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    
+    .purchase-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      border-color: #3498db;
+    }
+    
+    .purchase-info {
+      flex: 1;
+    }
+    
+    .purchase-id {
+      font-weight: 600;
+      color: #2c3e50;
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+    
+    .purchase-date {
+      color: #6c757d;
+      font-size: 14px;
+    }
+    
+    .purchase-amount {
+      font-weight: 700;
+      font-size: 20px;
+      color: #27ae60;
+      margin-right: 20px;
+    }
+    
+    .purchase-actions {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .btn-view {
+      background: #3498db;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .btn-view:hover {
+      background: #2980b9;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #6c757d;
+    }
+    
+    .empty-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+      opacity: 0.5;
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #6c757d;
+      font-size: 14px;
+    }
+    
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #3498db;
+      text-decoration: none;
+      font-weight: 500;
+      margin-top: 20px;
+      transition: all 0.3s;
+    }
+    
+    .back-link:hover {
+      color: #2980b9;
+      transform: translateX(-5px);
+    }
+    
+    @media (max-width: 768px) {
+      .search-form {
+        flex-direction: column;
+      }
+      
+      .form-group {
+        min-width: 100%;
+      }
+      
+      .btn {
+        align-self: stretch;
+        justify-content: center;
+      }
+      
+      .purchase-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+      
+      .purchase-actions {
+        align-self: stretch;
+        justify-content: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Purchase History</h1>
+      <p class="subtitle">View and manage customer purchase records</p>
+    </div>
+    
+    <div class="search-section">
+      <div class="search-title">
+        <span>🔍</span>
+        Search Customer Purchases
+      </div>
+      <form method="post" class="search-form">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="email">Customer Email</label>
+          <input type="email" name="email" placeholder="Enter customer email address" required>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <span>🔍</span>
+          Search Purchases
+        </button>
+      </form>
+    </div>
+    
+    {% if purchases %}
+    <div class="results-section">
+      <div class="customer-info">
+        <div class="customer-label">Customer</div>
+        <div class="customer-email">{{ customer.email }}</div>
+      </div>
+      
+      <div class="purchase-count">
+        Found {{ purchases|length }} purchase{{ purchases|length|pluralize }}
+      </div>
+      
+      <div class="purchases-list">
+        {% for p in purchases %}
+        <div class="purchase-card">
+          <div class="purchase-info">
+            <div class="purchase-id">Purchase #{{ p.id }}</div>
+            <div class="purchase-date">{{ p.created_at }}</div>
+          </div>
+          <div class="purchase-amount">₹{{ p.rounded_net_price|floatformat:2 }}</div>
+          <div class="purchase-actions">
+            <a href="{% url 'purchase_detail' p.id %}" class="btn-view">
+              <span>📄</span>
+              View Details
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% elif request.method == 'POST' %}
+    <div class="results-section">
+      <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <h3>No purchases found</h3>
+        <p>No purchase history found for the provided email address.</p>
+      </div>
+    </div>
+    {% endif %}
+    
+    <div class="footer">
+      <a href="{% url 'billing_page' %}" class="back-link">
+        <span>←</span>
+        Back to Billing
+      </a>
+      <p>Billing System &copy; Muhilan</p>
+    </div>
+  </div>
+
+  <script>
+   
+    document.addEventListener('DOMContentLoaded', function() {
+      const cards = document.querySelectorAll('.purchase-card');
+      cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+          card.style.transition = 'opacity 0.4s, transform 0.4s';
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, 100 * index);
+      });
+      
+      
+      const emailInput = document.querySelector('input[name="email"]');
+      if (emailInput) {
+        emailInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>

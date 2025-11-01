@@ -1,0 +1,21 @@
+This is a  Billing & Invoice Management System built with Django & Postgres.
+It lets you add products, calculate customer bills, handle cash denominations, and automatically send invoices via email.
+
+Features
+
+  1.Product CRUD (via Django Admin)
+       1. add,edit,delete use "superUser" 
+                "http://127.0.0.1:8000/admin/"
+                 
+                 username - ' admin '
+                 password - ' muhilan@123 '
+
+  2.Billing Page (add multiple products dynamically)
+
+  3.Denominations & change calculation
+
+  4.email invoice to customer
+
+  5.Purchase history view
+
+  6.PostgreSQL database support
